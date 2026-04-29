@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/hero.tsx","./src/components/settingsdrawer.tsx","./src/components/tape.tsx","./src/components/textintake.tsx","./src/components/verdicts.tsx","./src/lib/detect.ts","./src/lib/plagiarism.ts","./src/store/useappstore.ts"],"version":"5.9.3"}
