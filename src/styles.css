@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d1117;
+  --color-ink-2: #11161e;
+  --color-ink-3: #161c26;
+  --color-paper: #e8e3d6;
+  --color-paper-bright: #f5f1e8;
+  --color-paper-dim: rgba(232, 227, 214, 0.62);
+  --color-paper-mute: rgba(232, 227, 214, 0.4);
+  --color-paper-ghost: rgba(232, 227, 214, 0.18);
+  --color-rule: rgba(232, 227, 214, 0.12);
+  --color-rule-2: rgba(232, 227, 214, 0.22);
+  --color-danger: #e63946;
+  --color-danger-soft: rgba(230, 57, 70, 0.16);
+  --color-clean: #84e1a8;
+  --color-clean-soft: rgba(132, 225, 168, 0.16);
+  --color-mute: #7a8290;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "tnum";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--color-danger);
+  color: var(--color-paper-bright);
+}
+
+/* paper-grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* horizontal scanlines, very faint */
+.scan::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(232, 227, 214, 0.5) 3px,
+    transparent 4px
+  );
+}
+
+/* hairline rule */
+.hr-thin {
+  height: 1px;
+  background: var(--color-rule);
+  width: 100%;
+}
+
+.hr-tick {
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-rule-2) 0,
+    var(--color-rule-2) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+/* tabular numerals everywhere they matter */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "ss01";
+}
+
+/* italic display serif */
+.serif-it {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-feature-settings: "ss01";
+  letter-spacing: -0.01em;
+}
+
+/* eyebrow label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-paper-mute);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* stamp animation */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(2.4);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.95);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+.stamp-in {
+  animation: stamp-in 0.55s cubic-bezier(0.2, 0.8, 0.25, 1.05) both;
+}
+
+/* fade up */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* blink */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1.05s steps(2, end) infinite;
+}
+
+/* tape ticker */
+@keyframes tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tape-marquee {
+  animation: tape 30s linear infinite;
+}
+
+/* textarea custom scrollbar */
+.intake-text::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.intake-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+.intake-text::-webkit-scrollbar-thumb {
+  background: var(--color-rule-2);
+  border-radius: 0;
+}
+.intake-text::-webkit-scrollbar-thumb:hover {
+  background: var(--color-paper-ghost);
+}
+
+/* utility: hover-lift hairline button */
+.btn-line {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-rule-2);
+  background: transparent;
+  color: var(--color-paper);
+  padding: 12px 20px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.btn-line:hover:not(:disabled) {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-paper);
+}
+.btn-line:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-line.primary {
+  background: var(--color-paper-bright);
+  border-color: var(--color-paper-bright);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.btn-line.primary:hover:not(:disabled) {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-paper-bright);
+}
+
+/* a "card" with hairline frame, used for verdicts */
+.frame {
+  border: 1px solid var(--color-rule-2);
+  background: linear-gradient(
+    180deg,
+    rgba(232, 227, 214, 0.018),
+    rgba(232, 227, 214, 0.005)
+  );
+}
+
+/* fade edges on the tape ticker so it bleeds into background */
+.mask-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+/* eyebrow centered variant */
+.eyebrow.justify-center::before {
+  display: none;
+}
